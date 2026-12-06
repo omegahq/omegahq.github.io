@@ -101,6 +101,8 @@
 html { scroll-behavior: smooth; }
 html[lang='ar'] body { font-family: 'Noto Sans Arabic Variable', 'Inter Variable', system-ui, sans-serif; }
 body { background: var(--bg); color: var(--text); font-family: var(--font-sans); -webkit-font-smoothing: antialiased; }
+button { cursor: pointer; }
+@media (prefers-reduced-motion: no-preference) { @view-transition { navigation: auto; } }
 
 .hero-bg { background: var(--hero-bg); color: var(--hero-text); }
 .grad-text { background: var(--hero-grad); -webkit-background-clip: text; background-clip: text; color: transparent; }

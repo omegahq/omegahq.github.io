@@ -1,0 +1,90 @@
+@import 'tailwindcss';
+@import '@fontsource-variable/inter';
+@import '@fontsource-variable/noto-sans-arabic';
+
+/* Omega palette. Light values follow the visitor's prefers-color-scheme; the hero is always dark. */
+:root {
+  --bg: #f4f8f8;
+  --surface: #ffffff;
+  --border: #d5e3e5;
+  --text: #11262b;
+  --text-2: #3d5860;
+  --text-3: #587279;
+  --accent: #0a6359;
+  --accent-ink: #ffffff;
+  --tint: #e3f2f0;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #0c171b;
+    --surface: #15262b;
+    --border: #223a40;
+    --text: #e8f0f1;
+    --text-2: #a4b8bd;
+    --text-3: #8ca1a7;
+    --accent: #34c5b5;
+    --accent-ink: #0b1418;
+    --tint: #12353a;
+  }
+}
+
+@theme inline {
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-line: var(--border);
+  --color-ink: var(--text);
+  --color-ink2: var(--text-2);
+  --color-ink3: var(--text-3);
+  --color-accent: var(--accent);
+  --color-accentink: var(--accent-ink);
+  --color-tint: var(--tint);
+  --font-sans: 'Inter Variable', 'Noto Sans Arabic Variable', system-ui, sans-serif;
+}
+
+html { scroll-behavior: smooth; }
+html[lang='ar'] body { font-family: 'Noto Sans Arabic Variable', 'Inter Variable', system-ui, sans-serif; }
+body { background: var(--bg); color: var(--text); font-family: var(--font-sans); -webkit-font-smoothing: antialiased; }
+
+.hero-bg { background: linear-gradient(160deg, #10201f 0%, #0c171b 55%, #0b1418 100%); color: #e8f0f1; }
+.grad-text { background: linear-gradient(135deg, #5ed6c8, #34c5b5 50%, #7fb0f0); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.cta { background: #e6f2f0; color: #0a5f56; }
+.cta:hover { background: #fff; }
+.progress-bar { background: linear-gradient(90deg, #1fa597, #3e7fd6); }
+.hero-card { background: linear-gradient(135deg, #0a6359 0%, #167a73 50%, #285a9e 100%); }
+:focus-visible { outline: 2px solid #34c5b5; outline-offset: 3px; border-radius: 6px; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+
+/* Motion: hero entrance is CSS-only (content is always visible at the end state).
+   Scroll reveals only hide content when JS is running, so the page reads fine without it. */
+@keyframes rise { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: none; } }
+@keyframes float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-8px); } }
+@keyframes glow { 0%, 100% { opacity: .35; } 50% { opacity: .6; } }
+.enter { animation: rise .7s cubic-bezier(.2,.7,.2,1) both; animation-delay: var(--d, 0ms); }
+.float { animation: float 6s ease-in-out infinite; }
+.glow { animation: glow 7s ease-in-out infinite; }
+.js .reveal { opacity: 0; transform: translateY(22px); transition: opacity .6s ease, transform .6s cubic-bezier(.2,.7,.2,1); transition-delay: var(--d, 0ms); }
+.js .reveal.in { opacity: 1; transform: none; }
+.lift { transition: transform .25s ease, border-color .25s ease; }
+.lift:hover { transform: translateY(-3px); border-color: var(--accent); }
+@media (prefers-reduced-motion: reduce) {
+  .enter, .float, .glow { animation: none; }
+  .js .reveal { opacity: 1; transform: none; transition: none; }
+  .lift:hover { transform: none; }
+}
+
+/* Card icons: visible without JS. With JS they pop in as the card reveals, and nudge on hover. */
+.ico { transition: transform .25s ease, background-color .25s ease; }
+.lift:hover .ico { transform: scale(1.1) rotate(-4deg); }
+.js .reveal .ico { opacity: 0; transform: scale(.6); transition: opacity .5s ease .25s, transform .5s cubic-bezier(.3,1.4,.5,1) .25s; }
+.js .reveal.in .ico { opacity: 1; transform: none; }
+.js .reveal.in:hover .ico { transform: scale(1.1) rotate(-4deg); transition-delay: 0s; transition-duration: .25s; }
+
+/* Phone mockup: screen ratio matches the shots (576x1220, status bar cropped) in a rounded bezel. */
+.phone { aspect-ratio: 576 / 1220; border-radius: 2rem; border: 6px solid #1e343a; background: var(--surface); overflow: hidden; box-shadow: 0 18px 40px -18px rgba(0,0,0,.45); }
+.phone img { width: 100%; height: 100%; object-fit: cover; object-position: top; display: block; }
+.shots { scrollbar-width: thin; }
+@media (min-width: 1100px) { .shots { justify-content: center; overflow-x: visible; } }
+@media (prefers-reduced-motion: reduce) {
+  .ico, .js .reveal .ico { opacity: 1; transform: none; transition: none; }
+  .lift:hover .ico, .js .reveal.in:hover .ico { transform: none; }
+}

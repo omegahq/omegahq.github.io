@@ -18,6 +18,7 @@ export type Copy = {
   nav: { who: string; features: string; how: string };
   toggleLabel: string;
   toggleAria: string;
+  theme: { label: string; light: string; dark: string; system: string };
   hero: { eyebrow: string; title: string; titleAccent: string; lead: string; download: string; tryNow: string; note: string; releases: string };
   about: { title: string; body: string; body2: string };
   skills: { title: string; items: string[] };
@@ -39,6 +40,7 @@ export const copy: Record<Lang, Copy> = {
     nav: { who: 'Who it is for', features: 'What it does', how: 'How it works' },
     toggleLabel: 'العربية',
     toggleAria: 'Read this page in Arabic',
+    theme: { label: 'Theme', light: 'Light', dark: 'Dark', system: 'System' },
     hero: {
       eyebrow: 'Cognitive training and memory care',
       title: 'Keep your mind sharp.',
@@ -84,7 +86,7 @@ export const copy: Record<Lang, Copy> = {
     shots: {
       title: 'See the app',
       lead: 'A look at Omega on a phone.',
-      captions: ['Home', 'Assessment', 'Memory bank', 'Games hub'],
+      captions: ['Home', 'Progress', 'Memory bank', 'Games hub'],
       placeholder: 'Screenshot'
     },
     how: {
@@ -112,6 +114,7 @@ export const copy: Record<Lang, Copy> = {
     nav: { who: 'لمن هو؟', features: 'ماذا يقدّم؟', how: 'كيف يعمل؟' },
     toggleLabel: 'English',
     toggleAria: 'اقرأ هذه الصفحة بالإنجليزية',
+    theme: { label: 'السمة', light: 'فاتح', dark: 'داكن', system: 'النظام' },
     hero: {
       eyebrow: 'تدريب إدراكي ورعاية للذاكرة',
       title: 'حافظ على حدّة ذهنك.',
@@ -157,7 +160,7 @@ export const copy: Record<Lang, Copy> = {
     shots: {
       title: 'شاهد التطبيق',
       lead: 'لمحة عن أوميغا على الهاتف.',
-      captions: ['الرئيسية', 'التقييم', 'بنك الذكريات', 'مركز الألعاب'],
+      captions: ['الرئيسية', 'التقدّم', 'بنك الذكريات', 'مركز الألعاب'],
       placeholder: 'لقطة شاشة'
     },
     how: {

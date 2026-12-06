@@ -2,50 +2,79 @@
 @import '@fontsource-variable/inter';
 @import '@fontsource-variable/noto-sans-arabic';
 
-/* Omega palette. Light values follow the visitor's prefers-color-scheme; the hero is always dark. */
-:root {
-  --bg: #f4f8f8;
+/* Omega palette. Theme resolution:
+   - no data-theme attribute (System): follow prefers-color-scheme
+   - data-theme="light" or "dark": the visitor's choice from the header toggle (kept in localStorage) */
+:root { color-scheme: light dark;
+  --bg: #f7fbfa;
+  --alt: #e2edec;
+  --band: #c9e1de;
   --surface: #ffffff;
-  --border: #d5e3e5;
+  --border: #b9d3d3;
   --text: #11262b;
-  --text-2: #3d5860;
-  --text-3: #587279;
+  --text-2: #36525a;
+  --text-3: #42606a;
   --accent: #0a6359;
   --accent-ink: #ffffff;
-  --tint: #e3f2f0;
+  --tint: #dcefec;
   /* Hero and closing band: light in light mode, the app's dark palette in dark mode. */
-  --hero-bg: linear-gradient(160deg, #e6f4f2 0%, #eef6f6 55%, #f4f8f8 100%);
+  --hero-bg: linear-gradient(160deg, #cfe9e5 0%, #e0f0ee 55%, #ebf5f4 100%);
   --hero-text: #11262b;
-  --hero-text2: #3d5860;
-  --hero-text3: #587279;
-  --hero-line: #b4d0d1;
+  --hero-text2: #36525a;
+  --hero-text3: #4d686f;
+  --hero-line: #a9c8c9;
   --hero-chip: #ffffff;
   --hero-eyebrow: #0a6359;
   --hero-grad: linear-gradient(135deg, #0a6359, #167a73 50%, #285a9e);
   --hero-glow: rgba(15, 143, 130, 0.18);
 }
 @media (prefers-color-scheme: dark) {
-  :root {
-    --bg: #0c171b;
-    --surface: #15262b;
-    --border: #223a40;
-    --text: #e8f0f1;
-    --text-2: #a4b8bd;
-    --text-3: #8ca1a7;
-    --accent: #34c5b5;
-    --accent-ink: #0b1418;
-    --tint: #12353a;
-    --hero-bg: linear-gradient(160deg, #10201f 0%, #0c171b 55%, #0b1418 100%);
-    --hero-text: #e8f0f1;
-    --hero-text2: #a4b8bd;
-    --hero-text3: #8ca1a7;
-    --hero-line: #223a40;
-    --hero-chip: #15262b;
-    --hero-eyebrow: #5ed6c8;
-    --hero-grad: linear-gradient(135deg, #5ed6c8, #34c5b5 50%, #7fb0f0);
-    --hero-glow: rgba(52, 197, 181, 0.2);
+  :root:not([data-theme='light']) {
+  --bg: #0b1519;
+  --alt: #112429;
+  --band: #163532;
+  --surface: #1d3d44;
+  --border: #2b4b52;
+  --text: #e8f0f1;
+  --text-2: #a9bcc1;
+  --text-3: #93a8ae;
+  --accent: #34c5b5;
+  --accent-ink: #0b1418;
+  --tint: #12353a;
+  --hero-bg: linear-gradient(160deg, #10201f 0%, #0c171b 55%, #0b1418 100%);
+  --hero-text: #e8f0f1;
+  --hero-text2: #a4b8bd;
+  --hero-text3: #8ca1a7;
+  --hero-line: #223a40;
+  --hero-chip: #15262b;
+  --hero-eyebrow: #5ed6c8;
+  --hero-grad: linear-gradient(135deg, #5ed6c8, #34c5b5 50%, #7fb0f0);
+  --hero-glow: rgba(52, 197, 181, 0.2);
   }
 }
+:root[data-theme='dark'] { color-scheme: dark;
+  --bg: #0b1519;
+  --alt: #112429;
+  --band: #163532;
+  --surface: #1d3d44;
+  --border: #2b4b52;
+  --text: #e8f0f1;
+  --text-2: #a9bcc1;
+  --text-3: #93a8ae;
+  --accent: #34c5b5;
+  --accent-ink: #0b1418;
+  --tint: #12353a;
+  --hero-bg: linear-gradient(160deg, #10201f 0%, #0c171b 55%, #0b1418 100%);
+  --hero-text: #e8f0f1;
+  --hero-text2: #a4b8bd;
+  --hero-text3: #8ca1a7;
+  --hero-line: #223a40;
+  --hero-chip: #15262b;
+  --hero-eyebrow: #5ed6c8;
+  --hero-grad: linear-gradient(135deg, #5ed6c8, #34c5b5 50%, #7fb0f0);
+  --hero-glow: rgba(52, 197, 181, 0.2);
+}
+:root[data-theme='light'] { color-scheme: light; }
 
 @theme inline {
   --color-bg: var(--bg);
@@ -57,6 +86,8 @@
   --color-accent: var(--accent);
   --color-accentink: var(--accent-ink);
   --color-tint: var(--tint);
+  --color-alt: var(--alt);
+  --color-band: var(--band);
   --color-hero: var(--hero-text);
   --color-hero2: var(--hero-text2);
   --color-hero3: var(--hero-text3);
@@ -116,3 +147,27 @@ body { background: var(--bg); color: var(--text); font-family: var(--font-sans);
   .ico, .js .reveal .ico { opacity: 1; transform: none; transition: none; }
   .lift:hover .ico, .js .reveal.in:hover .ico { transform: none; }
 }
+
+/* Section backgrounds alternate: page, alt, band, alt, page. */
+.sec-bg { background: var(--bg); }
+.sec-alt { background: var(--alt); border-block: 1px solid var(--border); }
+.sec-band { background: var(--band); border-block: 1px solid var(--border); }
+
+/* Theme toggle: hidden without JS (the page then follows the system setting). */
+.theme-toggle { display: none; }
+.js .theme-toggle { display: inline-flex; }
+.theme-toggle { gap: 2px; padding: 3px; border-radius: 999px; border: 1px solid var(--hero-line); background: var(--hero-chip); }
+.theme-toggle button { display: inline-flex; align-items: center; justify-content: center; width: 30px; height: 30px; border-radius: 999px; color: var(--hero-text2); transition: background-color .2s ease, color .2s ease; }
+.theme-toggle button:hover { color: var(--hero-text); }
+.theme-toggle button[aria-pressed='true'] { background: var(--accent); color: var(--accent-ink); }
+
+/* Screenshots: both themes are in the HTML, CSS shows the one that matches the active theme. */
+.phone img.shot-dark { display: none; }
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme='light']) .phone img.shot-light { display: none; }
+  :root:not([data-theme='light']) .phone img.shot-dark { display: block; }
+}
+:root[data-theme='dark'] .phone img.shot-light { display: none; }
+:root[data-theme='dark'] .phone img.shot-dark { display: block; }
+:root[data-theme='light'] .phone img.shot-light { display: block; }
+:root[data-theme='light'] .phone img.shot-dark { display: none; }

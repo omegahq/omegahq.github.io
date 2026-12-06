@@ -1,7 +1,7 @@
 <script lang="ts">
   import { copy, paths, APK_URL, RELEASES_URL, APP_URL, REPO_URL, SITE_URL, type Lang } from './content';
 
-  import { User, Users, HeartHandshake, ClipboardCheck, CalendarCheck, Gamepad2, ChartLine, UsersRound, Images, Mic, Languages } from '@lucide/svelte';
+  import { User, Users, HeartHandshake, ClipboardCheck, CalendarCheck, Gamepad2, ChartLine, UsersRound, Images, Mic, Languages, Sun, Moon, Monitor } from '@lucide/svelte';
 
   // One icon per card, in the same order as the copy in content.ts.
   const whoIcons = [User, Users, HeartHandshake];
@@ -20,6 +20,26 @@
   }
   const shotSlots = Object.keys(slots).sort().filter((k) => slots[k].light && slots[k].dark).map((k) => slots[k] as { light: string; dark: string });
   const showPlaceholders = import.meta.env.DEV || import.meta.env.VITE_SHOW_PLACEHOLDERS === '1';
+
+  import { onMount } from 'svelte';
+
+  type Theme = 'system' | 'light' | 'dark';
+  let theme = $state<Theme>('system');
+  onMount(() => {
+    const a = document.documentElement.getAttribute('data-theme');
+    theme = a === 'light' || a === 'dark' ? a : 'system';
+  });
+  function setTheme(t: Theme) {
+    theme = t;
+    const root = document.documentElement;
+    if (t === 'system') root.removeAttribute('data-theme');
+    else root.setAttribute('data-theme', t);
+    try {
+      if (t === 'system') localStorage.removeItem('theme');
+      else localStorage.setItem('theme', t);
+    } catch {}
+  }
+  const themeOpts = [{ v: 'light', Icon: Sun }, { v: 'dark', Icon: Moon }, { v: 'system', Icon: Monitor }] as const;
 
   let { lang }: { lang: Lang } = $props();
   const c = $derived(copy[lang]);
@@ -58,7 +78,7 @@
 
 <a href="#main" class="sr-only focus:not-sr-only focus:fixed focus:start-3 focus:top-3 focus:z-50 focus:rounded-lg focus:bg-white focus:px-3 focus:py-2 focus:text-black">{c.skip}</a>
 
-<header class="hero-bg relative overflow-hidden">
+<header class="hero-bg relative overflow-hidden border-b border-line">
   <div class="glow pointer-events-none absolute -top-24 end-0 size-[28rem] rounded-full bg-heroglow blur-3xl" aria-hidden="true"></div>
   <div class="mx-auto flex max-w-6xl items-center justify-between gap-4 px-5 py-4">
     <a href={paths[lang]} class="flex items-center gap-2.5 font-semibold tracking-wide text-hero">
@@ -69,6 +89,13 @@
       <a class="hidden px-2 py-1 text-hero2 hover:text-hero md:inline" href="#who">{c.nav.who}</a>
       <a class="hidden px-2 py-1 text-hero2 hover:text-hero md:inline" href="#features">{c.nav.features}</a>
       <a class="hidden px-2 py-1 text-hero2 hover:text-hero md:inline" href="#how">{c.nav.how}</a>
+      <div class="theme-toggle" role="group" aria-label={c.theme.label}>
+        {#each themeOpts as o}
+          <button type="button" aria-pressed={theme === o.v} aria-label={c.theme[o.v]} title={c.theme[o.v]} onclick={() => setTheme(o.v)}>
+            <o.Icon class="size-4" strokeWidth={2} aria-hidden="true" />
+          </button>
+        {/each}
+      </div>
       <a
         href={paths[other]}
         hreflang={other}
@@ -110,13 +137,14 @@
 </header>
 
 <main id="main">
-  <section id="about" class="mx-auto max-w-4xl scroll-mt-4 px-5 pt-16 text-center md:pt-24">
+  <section id="about" class="sec-bg scroll-mt-4 pb-16 md:pb-24"><div class="mx-auto max-w-4xl px-5 pt-16 text-center md:pt-24">
     <h2 use:reveal class="text-3xl font-bold sm:text-4xl">{c.about.title}</h2>
     <p use:reveal={100} class="mt-4 text-lg leading-relaxed text-ink2">{c.about.body}</p>
     <p use:reveal={200} class="mt-3 leading-relaxed text-ink2">{c.about.body2}</p>
+  </div>
   </section>
 
-  <section id="who" class="mx-auto max-w-6xl scroll-mt-4 px-5 py-16 md:py-24">
+  <section id="who" class="sec-alt scroll-mt-4"><div class="mx-auto max-w-6xl px-5 py-16 md:py-24">
     <h2 use:reveal class="text-3xl font-bold sm:text-4xl">{c.who.title}</h2>
     <p class="mt-3 max-w-2xl text-ink2">{c.who.lead}</p>
     <div class="mt-10 grid gap-5 md:grid-cols-3">
@@ -129,9 +157,10 @@
         </article>
       {/each}
     </div>
+  </div>
   </section>
 
-  <section id="features" class="scroll-mt-4 border-y border-line bg-tint/50 py-16 md:py-24">
+  <section id="features" class="sec-band scroll-mt-4 py-16 md:py-24">
     <div class="mx-auto max-w-6xl px-5">
       <h2 use:reveal class="text-3xl font-bold sm:text-4xl">{c.features.title}</h2>
       <p class="mt-3 max-w-2xl text-ink2">{c.features.lead}</p>
@@ -149,7 +178,7 @@
   </section>
 
   {#if shots.length}
-    <section id="screens" class="scroll-mt-4 border-t border-line bg-tint/50 py-16 md:py-24">
+    <section id="screens" class="sec-alt scroll-mt-4 py-16 md:py-24">
       <div class="mx-auto max-w-6xl px-5">
         <h2 use:reveal class="text-3xl font-bold sm:text-4xl">{c.shots.title}</h2>
         <p class="mt-3 max-w-2xl text-ink2">{c.shots.lead}</p>
@@ -160,10 +189,8 @@
             <figure>
               <div class="phone">
                 {#if sh.src}
-                  <picture>
-                    <source media="(prefers-color-scheme: dark)" srcset={sh.dark} />
-                    <img src={sh.src} alt={sh.caption} loading="lazy" decoding="async" />
-                  </picture>
+                  <img class="shot-light" src={sh.src} alt={sh.caption} loading="lazy" decoding="async" />
+                  <img class="shot-dark" src={sh.dark} alt={sh.caption} loading="lazy" decoding="async" />
                 {:else}
                   <div class="flex h-full items-center justify-center text-sm text-ink3">{c.shots.placeholder} {i + 1}</div>
                 {/if}
@@ -176,7 +203,7 @@
     </section>
   {/if}
 
-  <section id="how" class="mx-auto max-w-6xl scroll-mt-4 px-5 py-16 md:py-24">
+  <section id="how" class="sec-bg scroll-mt-4"><div class="mx-auto max-w-6xl px-5 py-16 md:py-24">
     <h2 use:reveal class="text-3xl font-bold sm:text-4xl">{c.how.title}</h2>
     <p class="mt-3 max-w-2xl text-ink2">{c.how.lead}</p>
     <ol class="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
@@ -188,6 +215,7 @@
         </li>
       {/each}
     </ol>
+  </div>
   </section>
 
   <section class="hero-bg">

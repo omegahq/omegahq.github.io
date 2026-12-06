@@ -54,7 +54,7 @@ export const copy: Record<Lang, Copy> = {
     about: {
       title: 'What Omega is',
       body: 'Omega is a cognitive and memory-care app. It helps adults keep their thinking sharp, and helps families and carers look after someone with memory loss.',
-      body2: 'It is Arabic-first with full right-to-left layout and an English option, and it runs on Android, iOS, Linux and the web from one codebase.'
+      body2: 'It runs in English with a full Arabic translation and right-to-left layout, and it runs on Android, iOS, Linux and the web from one codebase.'
     },
     skills: {
       title: 'Five skills, assessed and trained',
@@ -78,9 +78,9 @@ export const copy: Record<Lang, Copy> = {
         { title: 'Training games', body: 'Practice the same five skills with clear instructions, levels for each skill and a summary when you finish.' },
         { title: 'Progress and parent dashboard', body: 'A weekly chart and a history for each skill. Follow a child or a care profile from the dashboard.' },
         { title: 'Parent and child profiles', body: 'One account holds several people. Switch between yourself, your child and the people you care for.' },
-        { title: 'Memory bank', body: 'Keep photos and notes for each person. Photos are stored privately and only shown to the signed-in owner of the account.' },
+        { title: 'Memory bank', body: 'Keep photos and notes for each person. Photos are kept in private storage.' },
         { title: 'Voice companion', body: 'A spoken recall session: it shows one memory at a time, asks short prompts, and you answer out loud.' },
-        { title: 'Arabic and English', body: 'Arabic with full right-to-left layout, and English. Every string in the app has both.' }
+        { title: 'English and Arabic', body: 'The app runs in English, with a full Arabic translation and right-to-left layout. Every string in the app has both.' }
       ]
     },
     shots: {
@@ -128,7 +128,7 @@ export const copy: Record<Lang, Copy> = {
     about: {
       title: 'ما هي أوميغا؟',
       body: 'أوميغا تطبيق للتدريب الإدراكي ورعاية الذاكرة. يساعد البالغين على الحفاظ على حدّة تفكيرهم، ويساعد العائلات ومقدّمي الرعاية في العناية بمن يعاني من فقدان الذاكرة.',
-      body2: 'التطبيق بالعربية أولاً بتخطيط كامل من اليمين إلى اليسار مع خيار الإنجليزية، ويعمل على أندرويد وiOS ولينكس والويب من قاعدة شيفرة واحدة.'
+      body2: 'يعمل التطبيق بالإنجليزية مع ترجمة عربية كاملة وتخطيط كامل من اليمين إلى اليسار، ويعمل على أندرويد وiOS ولينكس والويب من قاعدة شيفرة واحدة.'
     },
     skills: {
       title: 'خمس مهارات، تُقاس وتُدرَّب',
@@ -152,9 +152,9 @@ export const copy: Record<Lang, Copy> = {
         { title: 'ألعاب تدريب', body: 'تدرّب على المهارات الخمس نفسها بتعليمات واضحة ومستويات لكل مهارة وملخّص عند الانتهاء.' },
         { title: 'التقدّم ولوحة الأهل', body: 'رسم بياني أسبوعي وسجل لكل مهارة. تابع طفلاً أو ملف رعاية من لوحة المتابعة.' },
         { title: 'ملفات للأهل والأطفال', body: 'حساب واحد يضم عدة أشخاص. انتقل بين نفسك وطفلك ومن تعتني بهم.' },
-        { title: 'بنك الذكريات', body: 'احتفظ بالصور والملاحظات لكل شخص. تُخزَّن الصور بشكل خاص ولا يراها إلا صاحب الحساب المسجَّل دخوله.' },
+        { title: 'بنك الذكريات', body: 'احتفظ بالصور والملاحظات لكل شخص. تُحفظ الصور في تخزين خاص.' },
         { title: 'رفيق صوتي', body: 'جلسة تذكّر بالصوت: تعرض ذكرى واحدة في كل مرة وتطرح أسئلة قصيرة، وتجيب أنت بصوتك.' },
-        { title: 'العربية والإنجليزية', body: 'العربية بتخطيط كامل من اليمين إلى اليسار، والإنجليزية. لكل نص في التطبيق نسختان.' }
+        { title: 'الإنجليزية والعربية', body: 'يعمل التطبيق بالإنجليزية، مع ترجمة عربية كاملة وتخطيط من اليمين إلى اليسار. لكل نص في التطبيق نسختان.' }
       ]
     },
     shots: {

@@ -59,22 +59,22 @@
 <a href="#main" class="sr-only focus:not-sr-only focus:fixed focus:start-3 focus:top-3 focus:z-50 focus:rounded-lg focus:bg-white focus:px-3 focus:py-2 focus:text-black">{c.skip}</a>
 
 <header class="hero-bg relative overflow-hidden">
-  <div class="glow pointer-events-none absolute -top-24 end-0 size-[28rem] rounded-full bg-[#34c5b5]/20 blur-3xl" aria-hidden="true"></div>
+  <div class="glow pointer-events-none absolute -top-24 end-0 size-[28rem] rounded-full bg-heroglow blur-3xl" aria-hidden="true"></div>
   <div class="mx-auto flex max-w-6xl items-center justify-between gap-4 px-5 py-4">
-    <a href={paths[lang]} class="flex items-center gap-2.5 font-semibold tracking-wide text-[#e8f0f1]">
+    <a href={paths[lang]} class="flex items-center gap-2.5 font-semibold tracking-wide text-hero">
       <img src="/logo.svg" alt="" width="34" height="31" />
       <span>{lang === 'ar' ? 'أوميغا' : 'Omega'}</span>
     </a>
     <nav class="flex items-center gap-1 text-sm sm:gap-4" aria-label="Main">
-      <a class="hidden px-2 py-1 text-[#a4b8bd] hover:text-white md:inline" href="#who">{c.nav.who}</a>
-      <a class="hidden px-2 py-1 text-[#a4b8bd] hover:text-white md:inline" href="#features">{c.nav.features}</a>
-      <a class="hidden px-2 py-1 text-[#a4b8bd] hover:text-white md:inline" href="#how">{c.nav.how}</a>
+      <a class="hidden px-2 py-1 text-hero2 hover:text-hero md:inline" href="#who">{c.nav.who}</a>
+      <a class="hidden px-2 py-1 text-hero2 hover:text-hero md:inline" href="#features">{c.nav.features}</a>
+      <a class="hidden px-2 py-1 text-hero2 hover:text-hero md:inline" href="#how">{c.nav.how}</a>
       <a
         href={paths[other]}
         hreflang={other}
         lang={other}
         aria-label={c.toggleAria}
-        class="rounded-full border border-[#223a40] bg-[#15262b] px-4 py-1.5 font-medium text-[#e8f0f1] hover:border-[#34c5b5]"
+        class="rounded-full border border-heroline bg-herochip px-4 py-1.5 font-medium text-hero hover:border-accent"
         >{c.toggleLabel}</a
       >
     </nav>
@@ -82,16 +82,16 @@
 
   <div class="mx-auto grid max-w-6xl items-center gap-10 px-5 pb-16 pt-10 md:grid-cols-[1.15fr_1fr] md:pb-24 md:pt-16">
     <div>
-      <p class="enter text-sm font-medium text-[#5ed6c8]">{c.hero.eyebrow}</p>
+      <p class="enter text-sm font-medium text-heroeyebrow">{c.hero.eyebrow}</p>
       <h1 style="--d: 100ms" class="enter mt-3 text-4xl font-bold leading-tight sm:text-5xl lg:text-6xl">
         {c.hero.title}<br /><span class="grad-text">{c.hero.titleAccent}</span>
       </h1>
-      <p style="--d: 200ms" class="enter mt-5 max-w-xl text-lg leading-relaxed text-[#a4b8bd]">{c.hero.lead}</p>
+      <p style="--d: 200ms" class="enter mt-5 max-w-xl text-lg leading-relaxed text-hero2">{c.hero.lead}</p>
       <div class="enter mt-8 flex flex-wrap items-center gap-3" style="--d: 300ms">
-        <a href={APK_URL} class="cta inline-flex items-center gap-2 rounded-full px-7 py-3.5 font-semibold transition-colors"><svg class="size-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 11l5 5 5-5M5 20h14" /></svg>{c.hero.download}</a>
-        <a href={APP_URL} class="inline-flex items-center gap-2 rounded-full border border-[#34c5b5] px-7 py-3.5 font-semibold text-[#e8f0f1] transition-colors hover:bg-[#12353a]">{c.hero.tryNow}<svg class="size-4 rtl:-scale-x-100" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" /></svg></a>
+        <a href={APK_URL} class="btn-quiet inline-flex items-center gap-2 rounded-full px-7 py-3.5 font-semibold transition-colors"><svg class="size-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 11l5 5 5-5M5 20h14" /></svg>{c.hero.download}</a>
+        <a href={APP_URL} class="cta inline-flex items-center gap-2 rounded-full px-7 py-3.5 font-semibold transition-colors">{c.hero.tryNow}<svg class="size-4 rtl:-scale-x-100" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" /></svg></a>
       </div>
-      <p class="enter mt-4 text-sm text-[#8ca1a7]" style="--d: 420ms">{c.hero.note} <a class="underline hover:text-white" href={RELEASES_URL}>{c.hero.releases}</a></p>
+      <p class="enter mt-4 text-sm text-hero3" style="--d: 420ms">{c.hero.note} <a class="underline hover:text-hero" href={RELEASES_URL}>{c.hero.releases}</a></p>
     </div>
 
     <div style="--d: 250ms" class="enter hero-card float rounded-3xl p-6 shadow-2xl shadow-black/40 sm:p-8" aria-label={c.skills.title} role="group">
@@ -193,12 +193,12 @@
   <section class="hero-bg">
     <div use:reveal class="mx-auto max-w-3xl px-5 py-16 text-center md:py-20">
       <h2 class="text-3xl font-bold sm:text-4xl">{c.closing.title}</h2>
-      <p class="mt-3 text-[#a4b8bd]">{c.closing.body}</p>
+      <p class="mt-3 text-hero2">{c.closing.body}</p>
       <div class="mt-8 flex flex-wrap items-center justify-center gap-3">
-        <a href={APK_URL} class="cta inline-flex items-center gap-2 rounded-full px-7 py-3.5 font-semibold transition-colors"><svg class="size-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 11l5 5 5-5M5 20h14" /></svg>{c.hero.download}</a>
-        <a href={APP_URL} class="inline-flex items-center gap-2 rounded-full border border-[#34c5b5] px-7 py-3.5 font-semibold text-[#e8f0f1] transition-colors hover:bg-[#12353a]">{c.hero.tryNow}<svg class="size-4 rtl:-scale-x-100" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" /></svg></a>
+        <a href={APK_URL} class="btn-quiet inline-flex items-center gap-2 rounded-full px-7 py-3.5 font-semibold transition-colors"><svg class="size-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 11l5 5 5-5M5 20h14" /></svg>{c.hero.download}</a>
+        <a href={APP_URL} class="cta inline-flex items-center gap-2 rounded-full px-7 py-3.5 font-semibold transition-colors">{c.hero.tryNow}<svg class="size-4 rtl:-scale-x-100" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" /></svg></a>
       </div>
-      <p class="mt-4 text-sm text-[#8ca1a7]"><a class="underline hover:text-white" href={RELEASES_URL}>{c.hero.releases}</a></p>
+      <p class="mt-4 text-sm text-hero3"><a class="underline hover:text-hero" href={RELEASES_URL}>{c.hero.releases}</a></p>
     </div>
   </section>
 </main>

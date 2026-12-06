@@ -13,6 +13,16 @@
   --accent: #0a6359;
   --accent-ink: #ffffff;
   --tint: #e3f2f0;
+  /* Hero and closing band: light in light mode, the app's dark palette in dark mode. */
+  --hero-bg: linear-gradient(160deg, #e6f4f2 0%, #eef6f6 55%, #f4f8f8 100%);
+  --hero-text: #11262b;
+  --hero-text2: #3d5860;
+  --hero-text3: #587279;
+  --hero-line: #b4d0d1;
+  --hero-chip: #ffffff;
+  --hero-eyebrow: #0a6359;
+  --hero-grad: linear-gradient(135deg, #0a6359, #167a73 50%, #285a9e);
+  --hero-glow: rgba(15, 143, 130, 0.18);
 }
 @media (prefers-color-scheme: dark) {
   :root {
@@ -25,6 +35,15 @@
     --accent: #34c5b5;
     --accent-ink: #0b1418;
     --tint: #12353a;
+    --hero-bg: linear-gradient(160deg, #10201f 0%, #0c171b 55%, #0b1418 100%);
+    --hero-text: #e8f0f1;
+    --hero-text2: #a4b8bd;
+    --hero-text3: #8ca1a7;
+    --hero-line: #223a40;
+    --hero-chip: #15262b;
+    --hero-eyebrow: #5ed6c8;
+    --hero-grad: linear-gradient(135deg, #5ed6c8, #34c5b5 50%, #7fb0f0);
+    --hero-glow: rgba(52, 197, 181, 0.2);
   }
 }
 
@@ -38,6 +57,13 @@
   --color-accent: var(--accent);
   --color-accentink: var(--accent-ink);
   --color-tint: var(--tint);
+  --color-hero: var(--hero-text);
+  --color-hero2: var(--hero-text2);
+  --color-hero3: var(--hero-text3);
+  --color-heroline: var(--hero-line);
+  --color-herochip: var(--hero-chip);
+  --color-heroeyebrow: var(--hero-eyebrow);
+  --color-heroglow: var(--hero-glow);
   --font-sans: 'Inter Variable', 'Noto Sans Arabic Variable', system-ui, sans-serif;
 }
 
@@ -45,10 +71,12 @@ html { scroll-behavior: smooth; }
 html[lang='ar'] body { font-family: 'Noto Sans Arabic Variable', 'Inter Variable', system-ui, sans-serif; }
 body { background: var(--bg); color: var(--text); font-family: var(--font-sans); -webkit-font-smoothing: antialiased; }
 
-.hero-bg { background: linear-gradient(160deg, #10201f 0%, #0c171b 55%, #0b1418 100%); color: #e8f0f1; }
-.grad-text { background: linear-gradient(135deg, #5ed6c8, #34c5b5 50%, #7fb0f0); -webkit-background-clip: text; background-clip: text; color: transparent; }
-.cta { background: #e6f2f0; color: #0a5f56; }
-.cta:hover { background: #fff; }
+.hero-bg { background: var(--hero-bg); color: var(--hero-text); }
+.grad-text { background: var(--hero-grad); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.cta { background: linear-gradient(135deg, #0f8f82, #2f6dbf); color: #fff; border: 1px solid transparent; }
+.cta:hover { filter: brightness(1.1); }
+.btn-quiet { background: var(--tint); color: var(--hero-text); border: 1px solid var(--hero-line); }
+.btn-quiet:hover { border-color: var(--accent); }
 .progress-bar { background: linear-gradient(90deg, #1fa597, #3e7fd6); }
 .hero-card { background: linear-gradient(135deg, #0a6359 0%, #167a73 50%, #285a9e 100%); }
 :focus-visible { outline: 2px solid #34c5b5; outline-offset: 3px; border-radius: 6px; }

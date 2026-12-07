@@ -83,7 +83,7 @@
   <div class="mx-auto flex max-w-6xl items-center justify-between gap-4 px-5 py-4">
     <a href={paths[lang]} class="flex items-center gap-2.5 font-semibold tracking-wide text-hero">
       <img src="/logo.svg" alt="" width="34" height="31" />
-      <span>{lang === 'ar' ? 'أوميغا' : 'Omega'}</span>
+      <span>{lang === 'ar' ? 'أوميجا' : 'Omega'}</span>
     </a>
     <nav class="flex items-center gap-1 text-sm sm:gap-4" aria-label="Main">
       <a class="hidden px-2 py-1 text-hero2 hover:text-hero md:inline" href="#who">{c.nav.who}</a>
